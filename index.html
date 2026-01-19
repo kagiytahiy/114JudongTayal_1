@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新竹縣竹東國小 114年 - 賽考利克泰雅語寒假作業</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdfaf6;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .atayal-text {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #1a202c;
+        }
+
+        .chinese-text {
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: #4a5568;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .sentence-card {
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sentence-card:hover {
+            border-left: 4px solid #c05621;
+            background-color: #fffaf0;
+        }
+
+        .hidden-zh {
+            display: none !important;
+        }
+
+        .btn-control {
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-btn {
+            width: 100%;
+            padding: 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #7b341e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            border-color: #c05621;
+            background-color: #fffaf0;
+            transform: translateY(-2px);
+        }
+
+        h1 { font-family: 'Times New Roman', Times, serif; }
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .btn-real-voice {
+            background-color: #2f855a;
+            color: white;
+        }
+        .btn-real-voice:hover {
+            background-color: #276749;
+        }
+
+        .speed-selector {
+            background-color: white;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            color: #4a5568;
+            outline: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <!-- 主首頁視圖 -->
+        <div id="home-view" class="view active">
+            <header class="text-center mb-10">
+                <div class="inline-block px-4 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-bold mb-4">
+                    新竹縣竹東國小 114年 賽考利克泰雅語 寒假作業
+                </div>
+                <h1 class="text-3xl font-bold text-orange-900 mb-2 italic">pincisal myan ki lkawtas sa qutux pinlahan</h1>
+                <h2 class="text-xl text-orange-700 font-bold">我與先祖父在一次烤火中的談話</h2>
+                <div class="mt-4 text-sm text-gray-500">
+                    114 年全國語文競賽朗讀文章 國小組編號 2 號
+                </div>
+            </header>
+
+            <div class="space-y-4" id="paragraph-nav"></div>
+        </div>
+
+        <!-- 段落詳情視圖 -->
+        <div id="detail-view" class="view">
+            <div class="mb-6 flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <button onclick="showHome()" class="text-orange-800 font-bold flex items-center gap-2 hover:underline">
+                        <i class="fas fa-arrow-left"></i> 返回主頁
+                    </button>
+                    <h3 id="current-title" class="text-xl font-bold text-orange-900"></h3>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-gray-600 italic">Speed:</span>
+                    <select id="playback-speed" class="speed-selector" onchange="updatePlaybackSpeed()">
+                        <option value="0.25">慢 75% (0.25x)</option>
+                        <option value="0.5">慢 50% (0.5x)</option>
+                        <option value="1.0" selected>原速度 (1.0x)</option>
+                        <option value="1.25">快 25% (1.25x)</option>
+                        <option value="1.5">快 50% (1.5x)</option>
+                        <option value="1.75">快 75% (1.75x)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="paragraph-content" class="space-y-6"></div>
+
+            <div class="mt-12 text-center">
+                <button onclick="showHome()" class="bg-orange-800 text-white px-10 py-3 rounded-full font-bold shadow-lg hover:bg-orange-900 transition-all">
+                    練習完畢，返回主頁
+                </button>
+            </div>
+        </div>
+
+        <footer class="mt-16 pt-8 border-t border-gray-200 text-center text-gray-400 text-xs">
+            <p>新竹縣竹東國小 114年 泰雅語教學資源</p>
+            <p class="mt-1 italic">Times New Roman for Atayal Phonetics</p>
+        </footer>
+    </div>
+
+    <!-- 音效播放器 -->
+    <audio id="audio-player" style="display:none"></audio>
+
+    <script>
+        const articleData = [
+            {
+                title: "第一段：烤火與編織分工",
+                sentences: [
+                    { at: "kya qutux ryax nqu qmisan ka mcngsuy. malah sami tatak ki lkawtas ki’a saku’ mqeru’ kawas la.", zh: "寒流來襲的冬天，我和先祖父在烤火寮裡烤火。當時我大約九歲。", audioFile: "URecorder_20260116_1_1.wav" },
+                    { at: "lkawtas ga ki’a mtzyu pgan msyaw kawas nya’ la. tmaq squ qwazyux ka tcinun nya’ squ kgiri’.", zh: "先祖父大約六十多歲。先祖父正在削黃藤，要用來製作揹籃。", audioFile: "URecorder_20260116_1_2.wav" },
+                    { at: "gi yasa qu pcyuwagun na ’Tazyal hizya’ sraral i mqwalax ini’ ga mcngsuy.", zh: "這是以前泰雅男人在下雨天或寒流時的工作。", audioFile: "URecorder_20260116_1_3.wav" },
+                    { at: "mutux tminun squ tawkan, bluku’, kgiri’ ru zqbun qu mlikuy hizya’.", zh: "男人會在那時編製網袋、圓篩、揹籃和揹簍。", audioFile: "URecorder_20260116_1_4.wav" },
+                    { at: "kneril ga, mutux tminun squ pala’. ini’ ga smxu’ squ trakis.", zh: "女人則會織布，或是舂小米。", audioFile: "URecorder_20260116_1_5.wav" }
+                ]
+            },
+            {
+                title: "第二段：先祖父的叮嚀",
+                sentences: [
+                    { at: "psbaqan saku’ smangi’ puniq ni lkawtas. ru psbaqan saku’ nya’ maha sawn sawn kasa qu tmaq wahi.", zh: "先祖父教我生火、削藤。他教我如何削藤。", audioFile: "URecorder_20260116_2_1.wav" },
+                    { at: "kyalun saku’ nya’ maha, “kwara’ qu mlikuy na ’Tazyal ga, ’siki baq tminun qayqazya’ ru baq qmalup.", zh: "他對我說：「所有的泰雅男人，都必須學會編織器具與狩獵。」", audioFile: "URecorder_20260116_2_2.wav" },
+                    { at: "’siki aring sa mawzyan kawas su’ qani’ lga, mqbaq la.", zh: "「必須從年輕（小）的時候就要開始學習。」", audioFile: "URecorder_20260116_2_3.wav" },
+                    { at: "ini’ su’ pqbaq lga, ssawn su’ nanu’ mlahang qutux su’ ngasal babaw nya’ lpi? izyat yasa nanak ay!", zh: "「如果不學會，以後要怎麼照顧自己的家呢？不只是那樣喔！」", audioFile: "URecorder_20260116_2_4.wav" },
+                    { at: "sawn maha spzyang mlikuy na ’Tazyal ga, ’siki baq mnazyang. baq tmabul ru baq tmngasal, tmkhu’. baqun su’ ga?”", zh: "「真正的泰雅男人要學會開墾、鋤地、建屋和建穀倉。你懂了嗎？」", audioFile: "URecorder_20260116_2_5.wav" }
+                ]
+            },
+            {
+                title: "第三段：編織的意義",
+                sentences: [
+                    { at: "pqutan maku’ maha, “yutas, izyat zyuwaw na kneril qu tminun pi? kya uzi qu tminun na mlikuy ga?”", zh: "我問：「爺爺，編織不是女人的工作嗎？難道男人也要編織嗎？」", audioFile: "URecorder_20260116_3_1.wav" },
+                    { at: "smyuk qu yutas maha, “izyat nanak zyuwaw kneril qu tminun. aw’ ga, ini’ ptnaq tminun pala’ qu kneril hizya’.", zh: "爺爺回答：「編織不貞是女人的事。但是，男人編的跟女人織布是不一樣的。」", audioFile: "URecorder_20260116_3_2.wav" },
+                    { at: "pala’ ka shilaw ta’ m’abi’ ga! ru tminun squ lukus ka plkusun ta’ uzi.", zh: "「織布是用來蓋著睡覺的！也會織我們穿的衣服。」", audioFile: "URecorder_20260116_3_3.wav" },
+                    { at: "ini’ qbaq tminun qu kneril lga, nanu’ qu hhilaw na bnkis nya’ ru laylaqi’ nya’ i qmisan lpi?", zh: "「女人如果不學會織布，那長輩和小孩冬天要蓋什麼呢？」", audioFile: "URecorder_20260116_3_4.wav" },
+                    { at: "mhlaqi lga, pskilkil lru phuqil la! baqun su’ ga?”", zh: "「會冷到發抖甚至凍死喔！你懂了嗎？」", audioFile: "URecorder_20260116_3_5.wav" }
+                ]
+            },
+            {
+                title: "第四段：男人的使命",
+                sentences: [
+                    { at: "sawbih p’amat qu puniq ru s’alax nya’ qu buli’ ka bring nya’ squ ttaq nya’ qwazyux. ru sruruw nya’ cikay qu qhawtul. ru mcyana’ lawzi qu puniq la.", zh: "火快熄了，他放下削藤的小刀，撥弄了一下火堆，推了推木柴，火又重新燃燒起來。", audioFile: "URecorder_20260116_4_1.wav" },
+                    { at: "cbkwan nya’ minxal qu tutuh nya’ tkaran ru kmal lawzi maha, “ita’ ka mlikuy hizya’ ga, yaqu ppngan ta’ qsinu ru ppngan squ kinluh pinbahu qu scinun ta’.", zh: "他抽了一口菸斗後說：「我們男人的編織，是用來揹獵物或農作物用的。」", audioFile: "URecorder_20260116_4_2.wav" },
+                    { at: "mawzyan na tawkan, kala’, kgiri’, tbaqa’, zqbun ru bluku’. kneril ga, tminun na qawngu’ ru wazyay na nuka’.", zh: "像是編製揹框、網袋、揹籃、圓篩、揹簍和圓籃。女人是織苧麻線做的布。", audioFile: "URecorder_20260116_4_3.wav" },
+                    { at: "mlikuy hizya’ ga, tminun na qwazyux. ini’ ga, zyulaq na ruma’. ga, tawkan hizya’ ga, tninan na snyu. ini’ ptnaq qu bbayngun na mlikuy sa kneril. baqun su’ lga?”", zh: "男人則是削黃藤，或是劈桂竹皮。揹籃則是用黃藤心編學的。男人與女人編的東西是不一樣的。你懂了嗎？」", audioFile: "URecorder_20260116_4_4.wav" },
+                    { at: "lnglungun maku’ cikay qu wal spinqzyu’ ni yutas ha. ru syukun maku’ maha, “han! baqun maku’ la. musa’ ta’ rgyax ga, mutux ta’ mpanga’ tawkan ru tkran ta’ maynanu’ rwa!", zh: "我想了一下爺爺說的話，回答道：「哦！我懂了。去山上時，我們常會揹著揹籃，來裝我們要帶的東西！」", audioFile: "URecorder_20260116_4_5.wav" },
+                    { at: "ru maha ni mqawzyat ta’ ru ciriq ta’ qsinu ga, mutux ta’ spanga’ na tawkan. ini’ ga kala’, rwa!”", zh: "「而且如果我們狩獵抓到野獸，也是用揹籃或網袋來揹對吧！」", audioFile: "URecorder_20260116_4_6.wav" },
+                    { at: "’si tatuk tatuk tunux qu yutas ru kmal maha, “nanu’ blaq tunux su’.”", zh: "爺爺只是點點頭說：「你真聰明。」", audioFile: "URecorder_20260116_4_7.wav" }
+                ]
+            },
+            {
+                title: "第五段：結語",
+                sentences: [
+                    { at: "ana mucing knwan ga ini’ maku’ zngi qu pinqzyuwan ni lkawtas.", zh: "不論到什麼時候，我都不會忘記先祖父對我說的話。", audioFile: "URecorder_20260116_5_1.wav" },
+                    { at: "“ ’siki qngzyat mqbaq qu mlikuy ga, pthuzyay m’mlikuy balay na ’Tazyal.”", zh: "「泰雅男人必須勤勞學習，才能成為真正的泰雅男人。」", audioFile: "URecorder_20260116_5_2.wav" }
+                ]
+            }
+        ];
+
+        let globalPlaybackSpeed = 1.0;
+
+        function updatePlaybackSpeed() {
+            globalPlaybackSpeed = parseFloat(document.getElementById('playback-speed').value);
+            const player = document.getElementById('audio-player');
+            player.playbackRate = globalPlaybackSpeed;
+        }
+
+        function playFile(filename) {
+            window.speechSynthesis.cancel();
+            const player = document.getElementById('audio-player');
+            player.src = filename;
+            player.playbackRate = globalPlaybackSpeed;
+            player.play().catch(e => {
+                console.error("找不到真人音檔：" + filename);
+            });
+        }
+
+        function showHome() {
+            document.getElementById('detail-view').classList.remove('active');
+            document.getElementById('home-view').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showParagraph(index) {
+            const para = articleData[index];
+            document.getElementById('current-title').innerText = para.title;
+            const contentDiv = document.getElementById('paragraph-content');
+            contentDiv.innerHTML = '';
+
+            para.sentences.forEach((item, sIdx) => {
+                const card = document.createElement('div');
+                card.className = 'sentence-card p-5 bg-white rounded-xl shadow-sm border border-gray-100 mb-4';
+                
+                card.innerHTML = `
+                    <div class="atayal-text mb-4 font-bold text-gray-900 leading-relaxed">
+                        ${item.at}
+                    </div>
+                    <div id="zh-${index}-${sIdx}" class="chinese-text hidden-zh mb-5 py-2 px-3 bg-orange-50 rounded border-l-4 border-orange-200 italic">
+                        ${item.zh}
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="playFile('${item.audioFile}')" class="btn-control btn-real-voice shadow-sm">
+                            <i class="fas fa-play-circle"></i> 真人示範發音
+                        </button>
+                        <button onclick="toggleZh(${index}, ${sIdx})" class="btn-control bg-gray-100 text-gray-600 hover:bg-gray-200">
+                            <i class="fas fa-language"></i> 中文對照
+                        </button>
+                    </div>
+                `;
+                contentDiv.appendChild(card);
+            });
+
+            document.getElementById('home-view').classList.remove('active');
+            document.getElementById('detail-view').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleZh(pIdx, sIdx) {
+            const zhElem = document.getElementById(`zh-${pIdx}-${sIdx}`);
+            zhElem.classList.toggle('hidden-zh');
+        }
+
+        function initNav() {
+            const nav = document.getElementById('paragraph-nav');
+            articleData.forEach((para, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-btn shadow-sm';
+                btn.onclick = () => showParagraph(index);
+                btn.innerHTML = `
+                    <span>${para.title}</span>
+                    <i class="fas fa-chevron-right text-orange-200"></i>
+                `;
+                nav.appendChild(btn);
+            });
+        }
+
+        window.onload = initNav;
+    </script>
+</body>
+</html>
